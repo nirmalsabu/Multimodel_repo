@@ -1,0 +1,82 @@
+The exercise described does not strictly require production-ready code, but it does expect a very high standard of code quality. You should aim for a well-engineered prototype that’s maintainable, testable, and deployable — but not necessarily a full-scale production system.
+
+ We are not looking for a POC that somehow works and meets the requirement but a well-designed and organised system (even if it is not feature complete).
+
+Important Notes:
+* Don’t worry if some features are incomplete – we care more about how well you’ve structured your app, even if not everything works perfectly.
+* Focus on Quality: If something doesn’t work fully, don’t leave it unfinished or hacky. Show us that you can design an elegant solution that is easy to maintain and extend.
+* Keep it 
+: Even small features can be modular and easy to extend.
+* Performance: Think about how this system would behave with large data sets
+
+
+MANDATORY INSTRUCTIONS 
+
+•	Code should be modular and structured (not all files should be in one folder, should reusable and modules can be tested independently) 
+•	Modules and Packages should be distinct to maintain scalability, reusability and testability
+•	Authentication should be implemented
+•	Unit test cases for all modules/components are mandatory
+•	Detailed documentation step by step procedure on how to run your application is also mandatory
+•	Any AI model can be used of your choice
+Problem Statement:
+You are tasked with creating an intelligent book management system using Python, a locally running Llama3 generative AI model, and cloud infrastructure. The system should allow users to add, retrieve, update, and delete books from a PostgreSQL database, generate summaries for books using the Llama3 model, and provide book recommendations based on user preferences. Additionally, the system should manage user reviews and generate rating and review summaries for books. The system should be accessible via a RESTful API and deployed on cloud.
+Requirements:
+1.	Database Setup: Define the schema for the books and reviews tables in PostgreSQL.
+o	Use PostgreSQL to store book information.
+o	Create a books table with the following fields: id, title, author, genre, year_published, summary.
+o	Create a reviews table with the following fields: id, book_id (foreign key referencing books), user_id, review_text, rating.
+
+2.	Llama3 Model Integration: (You can use any of one the  OLlama 3 8TB Model/Hugging Face Model/ Groq/OLLAMA model or any another model available etc.)
+o	Set up a locally running Llama3 generative AI model to generate summaries for books based on their content.
+o	Set up a local instance of the Llama3 model for generating book and review summaries.
+o	Develop an endpoint to generate summaries for new book entries and review summaries.
+
+3.	RESTful API: 
+Develop the RESTful API using Fast API or Flask.
+o	Develop a RESTful API with the following endpoints:
+	POST /books: Add a new book.
+	GET /books: Retrieve all books.
+	GET /books/<id>: Retrieve a specific book by its ID.
+	PUT /books/<id>: Update a book's information by its ID.
+	DELETE /books/<id>: Delete a book by its ID.
+	POST /books/<id>/reviews: Add a review for a book.
+	GET /books/<id>/reviews: Retrieve all reviews for a book.
+	GET /books/<id>/summary: Get a summary and aggregated rating for a book.
+	GET /recommendations: Get book recommendations based on user preferences.
+	POST /generate-summary: Generate a summary for a given book content.
+
+4.	Asynchronous Programming: 
+o	Implement asynchronous operations for database interactions and AI model predictions using sqlalchemy[asyncio] and asyncpg.
+
+5.	Cloud Deployment: You do not need to set up a full AWS production environment. Instead, pick one of the following deployment methods to show you're able to get the app running in a cloud-like setup:
+
+You can choose any one of these:
+
+- Docker-based deployment: Write a Docker file and Docker Compose (if needed). This is acceptable as a "cloud-ready" setup.
+- GitHub Repo with README: Push your code to GitHub and include a detailed README explaining how to run the app locally or deploy it.
+- CI/CD or Infrastructure Plan: Describe, in a clear and reproducible way, how the project would be deployed in the cloud (e.g., using AWS EC2, ECS, or RDS).
+- Optional AWS Deployment: If you're comfortable, set up an AWS Free Tier environment with EC2 + RDS. Not mandatory.
+
+The goal is to see that your code is structured to be deployed, even if it’s not fully live in the cloud.
+
+6.	Authentication and Security:
+o	Implementation of JWT-based authentication with role-based access control.
+o	Demonstration of secure and scalable authentication for high volumes of users.
+o	Write unit tests for your API endpoints.
+o	Document your API using Swagger or similar tools.
+o	Provide clear instructions on how to set up and run your application.
+o	The tests should cover the core functionality of the application and should be automated, so that they can be run easily and consistently.
+o	Implement basic authentication for the API.
+o	Ensure secure communication with the database and API endpoints.
+Bonus:
+•	Implement caching for the book recommendations using AWS ElastiCache.
+•	Add unit and integration tests for the API endpoints and AI model.
+•	Use AWS Sage Maker for deploying and managing the machine learning model.
+Evaluation Criteria:
+•	Use any open router – so no need to download the model,Opensource AI/Llama 3 8TB model/Langchain/Llama Index library available, can be used for this assignment. 
+•	Your code should be modular: avoid placing everything in a single file or folder.
+•	Use packages and reusable components so parts of the system (e.g., models, routes, services) can be independently tested or updated.
+ Implement basic authentication, error handling, and unit tests for all core modules and endpoints.
+•	Documentation & Unit Testing is mandatory part, please do not skip the same.
+•	Git commit should show progress on the app development
+•	Code should be structured, neat and exercise should be properly organised step by step
