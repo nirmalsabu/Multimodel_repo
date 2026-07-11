@@ -1,7 +1,9 @@
-from langchain_community.document_loaders import PyPDFLoader, TextLoader
+from langchain_community.document_loaders import TextLoader
+from sentence_transformers import SentenceTransformer
+from transformers import PreTrainedModel
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_chroma import Chroma
-from langchain_huggingface.embeddings import HuggingFaceEmbeddings
+#from langchain_huggingface.embeddings import HuggingFaceEmbeddings
 #from config import HF_TOKEN
 
 loader = TextLoader("LLM project docs.txt")
@@ -13,14 +15,15 @@ text_splitter = RecursiveCharacterTextSplitter(
 )
 
 docs = text_splitter.split_documents(documents)
+model = SentenceTransformer("sentence_transformers_model_id")
+texts = [doc.page_content for doc in docs]
+embeddings = model.encode(texts)
 
-embedding = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2"
-                                  )
 vector_store =  Chroma.from_documents(
-    docs,
-    embedding,
-    persist_directory="chroma_db"
-)
+    documents=docs,
+    embeddings=model,
+    persist_directory="chroma_db")
+
 
 def retrieve_context(query: str):
     retriever = vector_store.as_retriever(
