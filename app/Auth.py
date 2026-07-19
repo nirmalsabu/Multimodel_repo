@@ -1,6 +1,6 @@
 from jose import jwt, JWTError
 from datetime import datetime, timedelta,UTC
-from app.config import JWT_SECRET
+from config import JWT_SECRET
 from fastapi import HTTPException, status
 
 ALGORITHM = "HS256"
