@@ -3,7 +3,7 @@ from langchain_ollama import ChatOllama
 from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.prompts import ChatPromptTemplate
-from app.config import MODEL_NAME
+from config import MODEL_NAME
 
 
 
